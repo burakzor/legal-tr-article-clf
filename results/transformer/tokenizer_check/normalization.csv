@@ -1,0 +1,4 @@
+normalization,articles,words,tokens,unk_tokens,unk_share,tokens_per_word,articles_with_unk
+lower_strip_accents,1000,120677,178268,5,2.804765858146162e-05,1.477232612676815,1
+lower_keep_accents,1000,120677,153679,5,3.253534965740277e-05,1.2734738185404013,1
+turkish_lower_keep_accents,1000,120677,153358,5,3.26034507492273e-05,1.2708138253353995,1

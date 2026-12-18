@@ -1,0 +1,47 @@
+# Transformer fine-tuning: Experiment 3 (BERTurk vs BERTurk-Legal, all layers) and Experiment 1
+# (freezing levels on the Experiment 3 winner). One file for every run, so all runs share data,
+# tokenization and training settings; only --model and --layers change. Paths are relative to the
+# repo root. Write floats as 2.0e-5 (YAML reads 2e-5 as text).
+seed: 42
+data_version: v1
+results_dir: results/transformer      # small outputs and dev/test probabilities, one folder per run (in git)
+outputs_dir: outputs/transformer      # checkpoints and smoke-test outputs (not in git)
+
+# Both models share the same vocab.txt (verified: identical SHA-256), and BERTurk-Legal ships no
+# tokenizer config, so the 128k-uncased tokenizer is used for both.
+tokenizer: dbmdz/bert-base-turkish-128k-uncased
+models:
+  berturk: dbmdz/bert-base-turkish-128k-uncased
+  berturk_legal: KocLab-Bilkent/BERTurk-Legal
+
+# Set from `python -m legalclf.experiments.tokenizer_check` (training refuses to start while null):
+# normalization by its recommendation, max_length by hand from its length table.
+normalization: turkish_lower_keep_accents   # tokenizer_check: same [UNK] count, fewest tokens per word
+max_length: 512        # model maximum; 95.1% of train articles fit (256: 84.1%). Kept if the smoke-test time fits the budget, else 256
+
+training:              # fixed for every run
+  batch_size: 16       # 32 if max_length is 256
+  eval_batch_size: 128
+  weight_decay: 1.0e-2 # AdamW; biases and LayerNorm are not decayed
+  warmup_ratio: 0.1    # linear warmup over the first 10% of steps, then linear decay to 0
+  patience: 1          # stop after 1 epoch without a better dev macro-F1; the best epoch is kept
+  max_grad_norm: 1.0   # gradient clipping
+  class_weight: balanced   # n / (7 * n_c), as for logistic regression and SVM
+  fp16: true           # mixed precision on GPU (ignored on CPU)
+
+levels:                # top encoder layers trained -> learning-rate grid searched on dev
+  12: {lr: [2.0e-5, 3.0e-5, 5.0e-5], max_epochs: 4}    # full fine-tuning (Experiment 3)
+  6: {lr: [3.0e-5, 5.0e-5, 1.0e-4], max_epochs: 4}     # top half (Experiment 1)
+  0: {lr: [1.0e-4, 3.0e-4, 1.0e-3], max_epochs: 10}    # pooler and classifier only (Experiment 1)
+
+smoke:                 # --smoke: pipeline check and timing; dev sample stands in for test
+  train: 500
+  dev: 200
+  max_epochs: 1
+
+tokenizer_check:
+  sample: 1000         # train articles used to compare normalizations
+  lengths: [256, 512]  # report the share of train articles that fit in each
+
+bootstrap:
+  n: 1000              # document-level resamples for the test macro-F1 interval

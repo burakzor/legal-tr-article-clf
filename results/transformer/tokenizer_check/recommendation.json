@@ -1,0 +1,15 @@
+{
+  "normalization": "turkish_lower_keep_accents",
+  "share_fit": {
+    "256": 0.841178416746872,
+    "512": 0.9506887632338787
+  },
+  "sample": 1000,
+  "seed": 42,
+  "tokenizer": "dbmdz/bert-base-turkish-128k-uncased",
+  "created": "2026-12-18",
+  "packages": {
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  }
+}

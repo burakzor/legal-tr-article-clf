@@ -1,0 +1,15 @@
+# Experiments 3 and 1: transformers side by side with the classical models (full articles).
+# Reads saved outputs only; trains nothing. Paths are relative to the repo root.
+out_dir: results/transformer/comparison
+transformer_results_dir: results/transformer     # run folders are <key>_L<layers>
+
+transformers:                   # name shown in figures and tables -> model key of transformer.yaml
+  BERTurk: berturk
+  BERTurk-Legal: berturk_legal
+
+classical:                      # full-article test report of each classical model and its results table
+  Logistic regression: {report_dir: results/logreg/k_full, results_csv: results/logreg/results.csv, k: full}
+  Naive Bayes: {report_dir: results/naive_bayes/k_full, results_csv: results/naive_bayes/results.csv, k: full}
+  Linear SVM: {report_dir: results/svm, results_csv: results/svm/results.csv}
+
+experiment1_levels: [0, 6, 12]  # 12 is the Experiment 3 run of the chosen model
