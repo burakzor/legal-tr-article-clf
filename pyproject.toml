@@ -16,7 +16,7 @@ dependencies = [
     # Classical ML and plots
     "scikit-learn==1.9.1",
     "matplotlib==3.11.2",
-    # Models (logistic regression now, transformers later)
+    # Models (logistic regression; transformer fine-tuning adds the "transformer" extra)
     "torch==2.15.0",
 ]
 
@@ -25,6 +25,10 @@ dependencies = [
 dev = [
     "jupyter==1.1.1",
     "pytest==9.2.0",
+]
+# Transformer fine-tuning (Experiments 1 and 3) and the tokenizer check
+transformer = [
+    "transformers==5.27.1",
 ]
 
 [tool.setuptools.packages.find]

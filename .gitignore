@@ -1,6 +1,7 @@
 # Raw data (TurkCanon jsonl; train.jsonl exceeds GitHub's 100 MB file limit)
 data/raw/
 
+docs/
 # Processed data: ignored while preprocessing is iterated; remove this line once v1 is frozen
 #data/processed/
 
