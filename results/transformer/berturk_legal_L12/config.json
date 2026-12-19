@@ -1,0 +1,94 @@
+{
+  "config": {
+    "seed": 42,
+    "data_version": "v1",
+    "results_dir": "results/transformer",
+    "outputs_dir": "outputs/transformer",
+    "tokenizer": "dbmdz/bert-base-turkish-128k-uncased",
+    "models": {
+      "berturk": "dbmdz/bert-base-turkish-128k-uncased",
+      "berturk_legal": "KocLab-Bilkent/BERTurk-Legal"
+    },
+    "normalization": "turkish_lower_keep_accents",
+    "max_length": 512,
+    "training": {
+      "batch_size": 16,
+      "eval_batch_size": 128,
+      "weight_decay": 0.01,
+      "warmup_ratio": 0.1,
+      "patience": 1,
+      "max_grad_norm": 1.0,
+      "class_weight": "balanced",
+      "fp16": true
+    },
+    "levels": {
+      "12": {
+        "lr": [
+          2e-05,
+          3e-05,
+          5e-05
+        ],
+        "max_epochs": 4
+      },
+      "6": {
+        "lr": [
+          3e-05,
+          5e-05,
+          0.0001
+        ],
+        "max_epochs": 4
+      },
+      "0": {
+        "lr": [
+          0.0001,
+          0.0003,
+          0.001
+        ],
+        "max_epochs": 10
+      }
+    },
+    "smoke": {
+      "train": 500,
+      "dev": 200,
+      "max_epochs": 1
+    },
+    "tokenizer_check": {
+      "sample": 1000,
+      "lengths": [
+        256,
+        512
+      ]
+    },
+    "bootstrap": {
+      "n": 1000
+    }
+  },
+  "run": "berturk_legal_L12",
+  "model_name": "KocLab-Bilkent/BERTurk-Legal",
+  "trainable_layers": 12,
+  "grid": [
+    2e-05,
+    3e-05,
+    5e-05
+  ],
+  "max_epochs": 4,
+  "smoke": false,
+  "selected": {
+    "lr": 5e-05,
+    "dev_macro_f1": 0.5386939753722644,
+    "best_epoch": 4
+  },
+  "retrained_for_test": false,
+  "train_at_max_length": 0.04950673724735322,
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "created": "2026-12-19",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  }
+}
