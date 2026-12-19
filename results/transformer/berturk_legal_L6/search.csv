@@ -1,0 +1,4 @@
+run,lr,dev_macro_f1,dev_accuracy,best_epoch,epochs_run,trainable_params,seconds,selected
+berturk_legal_L6,3e-05,0.519885726193606,0.7705777498165042,4,4,43123207,3793.6,False
+berturk_legal_L6,5e-05,0.5210449751342485,0.776239907727797,4,4,43123207,3788.5,True
+berturk_legal_L6,0.0001,0.5113311013530005,0.7672223969801825,4,4,43123207,3792.4,False
