@@ -1,0 +1,9 @@
+{
+  "lr": 2e-05,
+  "dev_macro_f1": 0.5095418903014189,
+  "dev_accuracy": 0.7666981230995071,
+  "best_epoch": 2,
+  "epochs_run": 3,
+  "trainable_params": 184350727,
+  "seconds": 5101.0
+}
