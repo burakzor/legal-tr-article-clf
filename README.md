@@ -65,6 +65,19 @@ python -m legalclf.experiments.compare_transformers --config configs/experiments
 
 Outputs: `results/transformer/<model>_L<layers>/` for each run, e.g. `berturk_L12`, and `results/transformer/comparison/`. Checkpoints stay in `outputs/transformer/`, which is not in git.
 
+## Class weight experiment
+Logistic regression and linear SVM on TF-IDF of full articles, each trained with balanced class weights and without class weights. All four variants share one TF-IDF fitted on train. The hyperparameters of each variant are selected on dev separately (LR: `lr` × `weight_decay`, SVM: `C`), and each selected variant is evaluated once on test.
+```bash
+python -m legalclf.experiments.class_weight --config configs/experiments/class_weight.yaml
+```
+Outputs in `results/class_weight/`:
+- `results.csv`: selected hyperparameters, dev and test macro-F1 and accuracy, and every other test metric of each variant.
+- `small_classes.csv`: test precision and recall of `TUZUK`, `KANUN_HUKMUNDE_KARARNAME` and `CUMHURBASKANLIGI_KARARNAMESI`.
+- `per_class.csv`: precision, recall and F1 of every class on dev and test.
+- `paired_difference.csv`: balanced minus unweighted, per model, with 95% paired document-bootstrap intervals.
+- `search.csv`: the full search on dev.
+- Figures `fig_overall.png`, `fig_small_classes.png`, `fig_search.png`, and the full test report of each variant in `<model>_<class_weight>/`.
+
 ## Repository layout
 ```
 configs/        settings files (YAML); preprocessing/v1.yaml builds data/processed/v1

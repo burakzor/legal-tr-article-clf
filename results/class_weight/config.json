@@ -1,0 +1,116 @@
+{
+  "config": {
+    "seed": 42,
+    "data_version": "v1",
+    "out_dir": "results/class_weight",
+    "class_weights": [
+      "balanced",
+      "none"
+    ],
+    "small_classes": [
+      "TUZUK",
+      "KANUN_HUKMUNDE_KARARNAME",
+      "CUMHURBASKANLIGI_KARARNAMESI"
+    ],
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_features": 100000,
+      "sublinear_tf": true
+    },
+    "logreg": {
+      "model": {
+        "batch_size": 256,
+        "max_epochs": 30,
+        "patience": 3
+      },
+      "search": {
+        "lr": [
+          0.03,
+          0.01,
+          0.001
+        ],
+        "weight_decay": [
+          0.0,
+          1e-06,
+          1e-05,
+          0.0001
+        ]
+      }
+    },
+    "svm": {
+      "model": {
+        "max_iter": 5000
+      },
+      "search": {
+        "C": [
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0
+        ]
+      }
+    },
+    "bootstrap": {
+      "n": 1000
+    }
+  },
+  "device": "cpu",
+  "created": "2026-12-20",
+  "n_features": 100000,
+  "selected": [
+    {
+      "model": "logreg",
+      "class_weight": "balanced",
+      "lr": 0.01,
+      "weight_decay": 1e-06,
+      "best_epoch": 17.0,
+      "dev_macro_f1": 0.5105148360822754,
+      "dev_accuracy": 0.7492922302610884,
+      "C": NaN
+    },
+    {
+      "model": "logreg",
+      "class_weight": "none",
+      "lr": 0.03,
+      "weight_decay": 1e-06,
+      "best_epoch": 7.0,
+      "dev_macro_f1": 0.4943830164575342,
+      "dev_accuracy": 0.7777078745936877,
+      "C": NaN
+    },
+    {
+      "model": "svm",
+      "class_weight": "balanced",
+      "lr": NaN,
+      "weight_decay": NaN,
+      "best_epoch": NaN,
+      "dev_macro_f1": 0.529075773303753,
+      "dev_accuracy": 0.766278703994967,
+      "C": 0.3
+    },
+    {
+      "model": "svm",
+      "class_weight": "none",
+      "lr": NaN,
+      "weight_decay": NaN,
+      "best_epoch": NaN,
+      "dev_macro_f1": 0.48983548120480985,
+      "dev_accuracy": 0.7725699905630702,
+      "C": 3.0
+    }
+  ],
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.15.0"
+  }
+}
